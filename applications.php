@@ -1,6 +1,9 @@
 <?php
 include "db.php";
 
+// show dates and times in Indian time
+mysqli_query($con, "SET time_zone = '+05:30'");
+
 // filter by domain (optional)
 if (isset($_GET["domain"]) && $_GET["domain"] != "") {
     $domain = mysqli_real_escape_string($con, $_GET["domain"]);

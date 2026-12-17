@@ -3,7 +3,7 @@
 Web Technology Lab - Programming Assignment 2
 Topic: Education and Academic Applications - Online Internship Application Form
 
-**Hosted link:** (add link here)
+**Hosted link:** http://internhub-tasmai.free.nf
 **GitHub:** https://github.com/tas7129/web-lab-assignment
 
 ## Technologies used

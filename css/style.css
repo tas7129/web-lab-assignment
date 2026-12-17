@@ -194,3 +194,95 @@ footer {
         display: none !important;
     }
 }
+
+/* Login and sign up box */
+.login-box {
+    max-width: 430px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    border-top: 5px solid #3282B8;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    position: relative;
+}
+
+.role-options {
+    display: flex;
+    gap: 10px;
+}
+
+.role-option {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border: 2px solid #BBE1FA;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.role-option.selected {
+    background-color: #0F4C75;
+    border-color: #0F4C75;
+    color: white;
+}
+
+/* readonly fields on the application form */
+.form-control[readonly] {
+    background-color: #EEF6FC;
+}
+
+.app-id {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+.domain-tag {
+    background-color: #0F4C75;
+    color: white;
+}
+
+.resume-actions {
+    background-color: white;
+    max-width: 850px;
+    margin: auto;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.resume-actions .btn {
+    margin: 4px;
+}
+
+/* Resume page */
+.resume-page {
+    background-color: #d9e6ef;
+}
+
+.resume-toolbar {
+    background-color: #1B262C;
+    color: #BBE1FA;
+    padding: 12px;
+}
+
+.resume-sheet {
+    background-color: white;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 40px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+
+@media print {
+    .resume-page {
+        background-color: white;
+    }
+    .resume-sheet {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+}

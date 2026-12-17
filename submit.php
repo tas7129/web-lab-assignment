@@ -1,12 +1,14 @@
 <?php
+session_start();
 include "db.php";
 
-// show dates and times in Indian time
-mysqli_query($con, "SET time_zone = '+05:30'");
-
-// if someone opens this page directly, send them to the form
+// only a logged in student can save an application
+if (!isset($_SESSION["role"]) || $_SESSION["role"] != "student") {
+    header("Location: index.php");
+    exit();
+}
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
-    header("Location: index.html");
+    header("Location: apply.php");
     exit();
 }
 
@@ -21,16 +23,18 @@ function test_input($data) {
 $errors = array();
 
 // ---------- Read form data ----------
-$name       = test_input($_POST["name"]);
-$usn        = strtoupper(test_input($_POST["usn"]));
-$email      = test_input($_POST["email"]);
+// name, USN and email come from the student's account
+$student_id = $_SESSION["student_id"];
+$name       = $_SESSION["name"];
+$usn        = $_SESSION["usn"];
+$email      = $_SESSION["email"];
+
 $phone      = test_input($_POST["phone"]);
 $dob        = test_input($_POST["dob"]);
 $college    = test_input($_POST["college"]);
 $branch     = test_input($_POST["branch"]);
 $semester   = test_input($_POST["semester"]);
 $cgpa       = test_input($_POST["cgpa"]);
-$domain     = test_input($_POST["domain"]);
 $duration   = test_input($_POST["duration"]);
 $start_date = test_input($_POST["start_date"]);
 $github     = test_input($_POST["github"]);
@@ -48,25 +52,22 @@ if (isset($_POST["mode"])) {
     $mode = "";
 }
 
-// ---------- Multiple checkboxes ----------
+// ---------- Multiple checkboxes (skills and domains) ----------
 if (isset($_POST["skills"])) {
     $skills = $_POST["skills"];        // this is an array
 } else {
     $skills = array();
 }
-// convert the array into one string like "C, Java, PHP"
-$skillList = test_input(implode(", ", $skills));
+if (isset($_POST["domains"])) {
+    $domains = $_POST["domains"];      // this is also an array
+} else {
+    $domains = array();
+}
+// convert each array into one string like "C, Java, PHP"
+$skillList  = test_input(implode(", ", $skills));
+$domainList = test_input(implode(", ", $domains));
 
 // ---------- Server side validation ----------
-if ($name == "" || !preg_match("/^[a-zA-Z ]+$/", $name)) {
-    $errors[] = "Please enter a valid name (only letters).";
-}
-if (strlen($usn) != 10 || !ctype_alnum($usn)) {
-    $errors[] = "USN should be 10 characters (letters and numbers only).";
-}
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors[] = "Please enter a valid email address.";
-}
 if (strlen($phone) != 10 || !is_numeric($phone)) {
     $errors[] = "Phone number should have 10 digits.";
 }
@@ -88,8 +89,8 @@ if ($semester == "") {
 if ($cgpa == "" || !is_numeric($cgpa) || $cgpa < 0 || $cgpa > 10) {
     $errors[] = "CGPA should be between 0 and 10.";
 }
-if ($domain == "") {
-    $errors[] = "Please select a domain.";
+if (sizeof($domains) < 1) {
+    $errors[] = "Please select at least 1 domain.";
 }
 if ($mode == "") {
     $errors[] = "Please select the mode of internship.";
@@ -107,7 +108,7 @@ if ($github != "" && !filter_var($github, FILTER_VALIDATE_URL)) {
     $errors[] = "GitHub / LinkedIn link should be a full link starting with https://";
 }
 if (strlen($reason) < 30) {
-    $errors[] = "Please write at least 30 characters about why you want this internship.";
+    $errors[] = "Please write at least 30 characters about yourself.";
 }
 if (!isset($_POST["agree"])) {
     $errors[] = "Please accept the declaration.";
@@ -126,24 +127,22 @@ if ($photoName == "") {
     $errors[] = "Photo should be less than 1 MB.";
 }
 
-$resumeName = $_FILES["resume"]["name"];
-$resumeExt  = strtolower(pathinfo($resumeName, PATHINFO_EXTENSION));
-$allowedResume = array("pdf", "doc", "docx");
+$cardName = $_FILES["marks_card"]["name"];
+$cardExt  = strtolower(pathinfo($cardName, PATHINFO_EXTENSION));
+$allowedCard = array("pdf", "jpg", "jpeg", "png");
 
-if ($resumeName == "") {
-    $errors[] = "Please upload your resume.";
-} else if (!in_array($resumeExt, $allowedResume)) {
-    $errors[] = "Resume should be a PDF, DOC or DOCX file.";
-} else if ($_FILES["resume"]["size"] > 2 * 1024 * 1024) {
-    $errors[] = "Resume should be less than 2 MB.";
+if ($cardName == "") {
+    $errors[] = "Please upload your marks card.";
+} else if (!in_array($cardExt, $allowedCard)) {
+    $errors[] = "Marks card should be a PDF, JPG or PNG file.";
+} else if ($_FILES["marks_card"]["size"] > 2 * 1024 * 1024) {
+    $errors[] = "Marks card should be less than 2 MB.";
 }
 
-// ---------- Check if already applied ----------
-if (sizeof($errors) == 0) {
-    $check = mysqli_query($con, "SELECT id FROM applications WHERE usn='$usn' AND domain='$domain'");
-    if (mysqli_num_rows($check) > 0) {
-        $errors[] = "USN $usn has already applied for $domain.";
-    }
+// ---------- Only one application per student ----------
+$check = mysqli_query($con, "SELECT id FROM applications WHERE student_id=$student_id");
+if (mysqli_num_rows($check) > 0) {
+    $errors[] = "You have already saved your application.";
 }
 
 // ---------- Save files and insert into database ----------
@@ -153,35 +152,34 @@ if (sizeof($errors) == 0) {
     if (!is_dir("uploads/photos")) {
         mkdir("uploads/photos", 0777, true);
     }
-    if (!is_dir("uploads/resumes")) {
-        mkdir("uploads/resumes", 0777, true);
+    if (!is_dir("uploads/marks_cards")) {
+        mkdir("uploads/marks_cards", 0777, true);
     }
 
     // new file names using USN and time so that files are not replaced
-    $photoPath  = "uploads/photos/" . $usn . "_" . time() . "." . $photoExt;
-    $resumePath = "uploads/resumes/" . $usn . "_" . time() . "." . $resumeExt;
+    $photoPath = "uploads/photos/" . $usn . "_" . time() . "." . $photoExt;
+    $cardPath  = "uploads/marks_cards/" . $usn . "_" . time() . "." . $cardExt;
 
     move_uploaded_file($_FILES["photo"]["tmp_name"], $photoPath);
-    move_uploaded_file($_FILES["resume"]["tmp_name"], $resumePath);
+    move_uploaded_file($_FILES["marks_card"]["tmp_name"], $cardPath);
 
     // escape the text values before putting them in the query
-    $name    = mysqli_real_escape_string($con, $name);
-    $college = mysqli_real_escape_string($con, $college);
-    $github  = mysqli_real_escape_string($con, $github);
-    $reason  = mysqli_real_escape_string($con, $reason);
+    $nameSafe = mysqli_real_escape_string($con, $name);
+    $college  = mysqli_real_escape_string($con, $college);
+    $github   = mysqli_real_escape_string($con, $github);
+    $reason   = mysqli_real_escape_string($con, $reason);
 
     $sql = "INSERT INTO applications
-            (name, usn, email, phone, dob, gender, college, branch, semester, cgpa,
-             domain, mode, duration, start_date, skills, github, reason, photo, resume)
+            (student_id, name, usn, email, phone, dob, gender, college, branch, semester, cgpa,
+             domains, mode, duration, start_date, skills, github, reason, photo, marks_card)
             VALUES
-            ('$name', '$usn', '$email', '$phone', '$dob', '$gender', '$college', '$branch', '$semester', '$cgpa',
-             '$domain', '$mode', '$duration', '$start_date', '$skillList', '$github', '$reason', '$photoPath', '$resumePath')";
+            ($student_id, '$nameSafe', '$usn', '$email', '$phone', '$dob', '$gender', '$college', '$branch', '$semester', '$cgpa',
+             '$domainList', '$mode', '$duration', '$start_date', '$skillList', '$github', '$reason', '$photoPath', '$cardPath')";
 
     if (mysqli_query($con, $sql)) {
-        // get the record we just inserted from the database
-        $id = mysqli_insert_id($con);
-        $query = mysqli_query($con, "SELECT * FROM applications WHERE id=$id");
-        $row = mysqli_fetch_assoc($query);
+        // saved - show the student their saved details
+        header("Location: my_application.php?saved=1");
+        exit();
     } else {
         $errors[] = "Error while saving: " . mysqli_error($con);
     }
@@ -192,30 +190,18 @@ if (sizeof($errors) == 0) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Application Status</title>
+    <title>Application not saved - InternHub</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet" type="text/css" />
     <script src="js/jquery-3.7.1.min.js"></script>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-        <a class="navbar-brand" href="index.html">InternHub</a>
-        <ul class="navbar-nav ms-auto flex-row gap-3">
-            <li class="nav-item"><a class="nav-link" href="index.html">Apply</a></li>
-            <li class="nav-item"><a class="nav-link" href="applications.php">All Applications</a></li>
-        </ul>
-    </div>
-</nav>
+<?php include "navbar.php"; ?>
 
 <div class="container my-5">
-
-<?php if (sizeof($errors) > 0) { ?>
-
-    <!-- Errors -->
     <div class="alert alert-danger msg-box p-4" id="msgBox">
-        <h3>Application not submitted</h3>
+        <h3>Application not saved</h3>
         <p>Please correct the following errors:</p>
         <ul>
             <?php for ($i = 0; $i < sizeof($errors); $i++) { ?>
@@ -224,83 +210,6 @@ if (sizeof($errors) == 0) {
         </ul>
         <a href="javascript:history.back()" class="btn btn-danger">Go Back</a>
     </div>
-
-<?php } else { ?>
-
-    <!-- Success : display the submitted details -->
-    <div class="alert alert-success text-center msg-box mb-4" id="msgBox">
-        <h3>Application Submitted Successfully!</h3>
-        Thank you <?php echo $row["name"]; ?>. Your Application ID is <b>INT<?php echo $row["id"]; ?></b>
-    </div>
-
-    <div class="result-box" id="details">
-        <div class="result-head d-flex align-items-center gap-4">
-            <img src="<?php echo $row["photo"]; ?>" alt="photo">
-            <div>
-                <h3><?php echo $row["name"]; ?></h3>
-                <p class="mb-1"><?php echo $row["usn"]; ?> | <?php echo $row["branch"]; ?> | Semester <?php echo $row["semester"]; ?></p>
-                <p class="mb-0"><?php echo $row["college"]; ?></p>
-            </div>
-        </div>
-
-        <div class="p-4">
-            <h5>Personal Details</h5>
-            <table class="table details">
-                <tr><th>Email</th><td><?php echo $row["email"]; ?></td></tr>
-                <tr><th>Phone</th><td><?php echo $row["phone"]; ?></td></tr>
-                <tr><th>Date of Birth</th><td><?php echo date("d-m-Y", strtotime($row["dob"])); ?></td></tr>
-                <tr><th>Gender</th><td><?php echo $row["gender"]; ?></td></tr>
-            </table>
-
-            <h5>Academic Details</h5>
-            <table class="table details">
-                <tr><th>College</th><td><?php echo $row["college"]; ?></td></tr>
-                <tr><th>Branch</th><td><?php echo $row["branch"]; ?></td></tr>
-                <tr><th>Semester</th><td><?php echo $row["semester"]; ?></td></tr>
-                <tr><th>CGPA</th><td><?php echo $row["cgpa"]; ?></td></tr>
-            </table>
-
-            <h5>Internship Details</h5>
-            <table class="table details">
-                <tr><th>Domain</th><td><?php echo $row["domain"]; ?></td></tr>
-                <tr><th>Mode</th><td><?php echo $row["mode"]; ?></td></tr>
-                <tr><th>Duration</th><td><?php echo $row["duration"]; ?></td></tr>
-                <tr><th>Available From</th><td><?php echo date("d-m-Y", strtotime($row["start_date"])); ?></td></tr>
-                <tr>
-                    <th>Skills</th>
-                    <td>
-                        <?php
-                        // split the skills string back into an array
-                        $skillArray = explode(", ", $row["skills"]);
-                        for ($i = 0; $i < sizeof($skillArray); $i++) {
-                            echo "<span class='skill-tag'>" . $skillArray[$i] . "</span>";
-                        }
-                        ?>
-                    </td>
-                </tr>
-                <tr><th>Resume</th><td><a href="<?php echo $row["resume"]; ?>" target="_blank">View Resume</a></td></tr>
-                <tr>
-                    <th>GitHub / LinkedIn</th>
-                    <td>
-                        <?php if ($row["github"] != "") { ?>
-                            <a href="<?php echo $row["github"]; ?>" target="_blank"><?php echo $row["github"]; ?></a>
-                        <?php } else { echo "Not given"; } ?>
-                    </td>
-                </tr>
-                <tr><th>Reason</th><td><?php echo $row["reason"]; ?></td></tr>
-                <tr><th>Applied On</th><td><?php echo date("d-m-Y h:i A", strtotime($row["applied_on"])); ?></td></tr>
-            </table>
-
-            <div class="text-center no-print">
-                <button class="btn btn-secondary" onclick="window.print()">Print</button>
-                <a href="index.html" class="btn btn-main">Apply Again</a>
-                <a href="applications.php" class="btn btn-outline-primary">View All Applications</a>
-            </div>
-        </div>
-    </div>
-
-<?php } ?>
-
 </div>
 
 <footer>
@@ -308,9 +217,7 @@ if (sizeof($errors) == 0) {
 </footer>
 
 <script>
-    // simple animation for the result
     $("#msgBox").hide().slideDown(800);
-    $("#details").hide().delay(500).fadeIn(1200);
 </script>
 </body>
 </html>

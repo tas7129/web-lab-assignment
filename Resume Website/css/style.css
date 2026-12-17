@@ -1,0 +1,518 @@
+/* style.css - Tasmai S Dath resume website */
+/* colours: dark green (chess board / football pitch), cream, gold */
+
+body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f5ec;
+    color: #222222;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+a {
+    color: #2d6a4f;
+}
+
+h1, h2, h3 {
+    color: #1b4332;
+}
+
+h2 {
+    border-bottom: solid 3px #e9c46a;
+    display: inline-block;
+    padding-bottom: 3px;
+}
+
+/* ---------- header and navigation bar ---------- */
+header {
+    background-image: linear-gradient(to right, #1b4332, #2d6a4f);
+    color: white;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #e9c46a;
+    text-decoration: none;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav li a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+nav li a:hover {
+    background-color: #40916c;
+}
+
+nav li a.active {
+    background-color: #e9c46a;
+    color: #1b4332;
+}
+
+/* ---------- home page ---------- */
+#hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 50px 0;
+}
+
+#hero img {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    border: solid 6px #e9c46a;
+    object-fit: cover;
+    box-shadow: 0 5px 15px gray;
+}
+
+#hero h1 {
+    font-size: 42px;
+    margin: 0;
+    text-shadow: 2px 2px #e9c46a;
+}
+
+#hero h3 {
+    color: #555555;
+    margin-top: 5px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #1b4332;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin: 5px 5px 5px 0;
+    border: none;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #e9c46a;
+    color: #1b4332;
+}
+
+
+/* boxes / cards used on many pages */
+.boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.box {
+    flex: 1;
+    min-width: 150px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-top: solid 4px #2d6a4f;
+    box-shadow: 0 2px 8px lightgray;
+    transition: transform 0.3s;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+}
+
+.big-number {
+    font-size: 36px;
+    font-weight: bold;
+    color: #2d6a4f;
+    margin: 0;
+}
+
+/* ---------- resume pages ---------- */
+.page-title {
+    background-color: #1b4332;
+    color: white;
+    padding: 30px 0;
+    margin-bottom: 20px;
+}
+
+.page-title h1 {
+    color: white;
+    margin: 0;
+}
+
+.page-title p {
+    margin: 0;
+    color: #e9c46a;
+}
+
+.pages {
+    display: flex;
+    justify-content: space-between;
+    margin: 40px 0 20px;
+}
+
+/* tables (same idea as the timetable lab) */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: white;
+}
+
+th, td {
+    border: solid 1px #b7b7a4;
+    padding: 10px;
+    text-align: left;
+}
+
+thead th {
+    background-color: #2d6a4f;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f1efe4;
+}
+
+tbody tr:hover {
+    background-color: #fdf3d6;
+}
+
+caption {
+    font-weight: bold;
+    color: #1b4332;
+    padding: 8px;
+    background-color: #e9c46a;
+}
+
+tfoot {
+    background-color: #dde5b6;
+    font-weight: bold;
+}
+
+/* skills page */
+.skill-group {
+    margin-bottom: 25px;
+}
+
+.skill {
+    display: inline-block;
+    background-color: white;
+    border: solid 2px #2d6a4f;
+    color: #1b4332;
+    padding: 6px 14px;
+    margin: 5px;
+    border-radius: 20px;
+}
+
+.skill:hover {
+    background-color: #2d6a4f;
+    color: white;
+}
+
+/* projects page */
+.filters {
+    margin-bottom: 20px;
+}
+
+.filters .btn {
+    background-color: white;
+    color: #1b4332;
+    border: solid 2px #1b4332;
+}
+
+.filters .btn:hover {
+    background-color: #1b4332;
+    color: white;
+}
+
+.project {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border-left: solid 6px #e9c46a;
+    box-shadow: 0 2px 8px lightgray;
+}
+
+.project h3 {
+    margin-top: 0;
+}
+
+.tag {
+    background-color: #e9c46a;
+    font-size: 13px;
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+
+.tech {
+    color: #2d6a4f;
+    font-weight: bold;
+}
+
+.details {
+    display: none;
+}
+
+.more-btn {
+    background: none;
+    border: none;
+    color: #2d6a4f;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    font-size: 15px;
+}
+
+/* activities page */
+.toggle-head {
+    background-color: #2d6a4f;
+    color: white;
+    padding: 12px;
+    margin: 10px 0 0;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.toggle-head:hover {
+    background-color: #40916c;
+}
+
+.toggle-body {
+    background-color: white;
+    padding: 10px 30px;
+    margin: 0;
+}
+
+.trophy {
+    background-image: linear-gradient(to right, #e9c46a, #f8f5ec);
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+/* certificates gallery */
+.cert-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.cert {
+    width: 220px;
+    background-color: white;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px lightgray;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.cert:hover {
+    transform: scale(1.05);
+}
+
+.cert img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border: none;
+    border-radius: 5px;
+}
+
+.cert figcaption {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+#viewer {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+    text-align: center;
+    z-index: 20;
+    cursor: pointer;
+}
+
+#viewer img {
+    max-width: 90%;
+    max-height: 75%;
+    margin-top: 40px;
+    border: solid 5px white;
+}
+
+#bigCaption {
+    font-size: 18px;
+    font-weight: bold;
+    color: #e9c46a;
+}
+
+/* ---------- biodata page ---------- */
+#biodata {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+#biodata table {
+    flex: 1;
+}
+
+#biodata th {
+    width: 35%;
+    background-color: #f1efe4;
+}
+
+figure {
+    margin: 0;
+    text-align: center;
+}
+
+figure img {
+    width: 200px;
+    border: solid 4px #1b4332;
+    border-radius: 5px;
+}
+
+figcaption {
+    font-weight: bold;
+    color: #1b4332;
+}
+
+/* ---------- contact page ---------- */
+form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px lightgray;
+    max-width: 550px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: solid 1px gray;
+    border-radius: 8px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+input[type=text]:focus, input[type=email]:focus, textarea:focus {
+    background-color: #fdf3d6;
+    outline: none;
+    border-color: #2d6a4f;
+}
+
+input[type=radio] {
+    width: auto;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+}
+
+/* ---------- footer ---------- */
+footer {
+    background-color: #1b4332;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    letter-spacing: 1px;
+}
+
+footer a {
+    color: #e9c46a;
+}
+
+#topBtn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background-color: #e9c46a;
+    color: #1b4332;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ---------- small screens (phones) ---------- */
+@media (max-width: 700px) {
+    header .container, #hero, #biodata {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #hero h1 {
+        font-size: 32px;
+    }
+
+    .cert {
+        width: 100%;
+    }
+
+    .pages {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}
+
+/* when printing the biodata page, hide the menu and buttons */
+@media print {
+    header, footer, .btn, #topBtn {
+        display: none;
+    }
+}

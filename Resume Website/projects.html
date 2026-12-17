@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Tasmai S Dath</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">&#9822; Tasmai S Dath</a>
+            <nav>
+                <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="education.html" class="active">Resume</a></li>
+                <li><a href="biodata.html">Bio-data</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-title">
+            <div class="container">
+                <h1>Projects</h1>
+                <p>Resume - Page 3 of 4</p>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="filters">
+                <button class="btn" id="allBtn">All</button>
+                <button class="btn" id="aiBtn">AI</button>
+                <button class="btn" id="webBtn">Web</button>
+                <button class="btn" id="mobileBtn">Mobile</button>
+                <button class="btn" id="otherBtn">Embedded</button>
+            </div>
+
+            <article class="project web ai">
+                <h3>BRSR Workspace <span class="tag">Mini Project (BCS586)</span></h3>
+                <p>
+                    A Django website for preparing SEBI's Business Responsibility and Sustainability Report (BRSR).
+                    Built as my Entrepreneurship Project, and now live on Sasken Technologies' server.
+                </p>
+                <p class="tech">Python, Django, HTMX, PostgreSQL, SQLite, Claude API, Ollama, OCR, Docker</p>
+                <button class="more-btn">Show more</button>
+                <div class="details">
+                    <ul>
+                        <li>Each department logs in and fills only the parts of the report it owns.</li>
+                        <li>The Company Secretary reviews changed values (shown in red), approves or returns them, and exports the report to Word and Excel.</li>
+                        <li>Comes with Sasken's list of 146 disclosures, autosave and email reminders for overdue tasks.</li>
+                        <li>About 8,700 lines of Python and 15 database tables.</li>
+                    </ul>
+                    <a href="https://github.com/tas7129/BRSRproject">View on GitHub</a>
+                </div>
+            </article>
+
+            <article class="project web ai">
+                <h3>CurriculumLens <span class="tag">CodeRush Hackathon - team of 3</span></h3>
+                <p>
+                    A web app that compares the VTU syllabus with job descriptions and roadmap.sh career paths, so
+                    students can see which skills their course does not cover for the job role they want.
+                </p>
+                <p class="tech">React, Vite, Tailwind CSS, Django REST Framework, SQLite, scikit-learn, Claude API</p>
+                <button class="more-btn">Show more</button>
+                <div class="details">
+                    <ul>
+                        <li>Matches 168 job requirements for 9 career roles against 1,174 course outcomes from 292 courses in CSE, ISE, AIML, AIDS and ECE.</li>
+                        <li>Uses TF-IDF search and a rules engine, and Claude checks the matches it is unsure about.</li>
+                        <li>Students upload proof of a skill, and it counts only after their mentor approves it.</li>
+                        <li>The Placement Cell can see skill reports for the whole college.</li>
+                    </ul>
+                    <a href="https://github.com/tas7129/CodeRush">View on GitHub</a>
+                </div>
+            </article>
+
+            <article class="project ai">
+                <h3>GenAI Guardrail Gateway <span class="tag">Agent Forge Hackathon - 3rd place</span></h3>
+                <p>
+                    A gateway that checks every prompt and file for passwords, personal data and unsafe content
+                    before it is sent to a local AI model. Won 3rd place at the Agent Forge: Agentic AI Hackathon (team of 3).
+                </p>
+                <p class="tech">Python, Starlette, Ollama (Qwen 2.5, Llama Guard 3), ChromaDB, Tesseract OCR, SQLite</p>
+                <button class="more-btn">Show more</button>
+                <div class="details">
+                    <ul>
+                        <li>Allows, hides (redacts), blocks or sends a request to a manager for approval, and keeps a log of every decision.</li>
+                        <li>Finds 89 types of sensitive data using patterns, checksums and context rules.</li>
+                        <li>Improved secret detection F1 score from 0.56 to 0.77 and personal data recall from 54% to 83%.</li>
+                        <li>Tested with 353 automated tests.</li>
+                    </ul>
+                    <a href="https://github.com/tas7129/genai-guardrail-gateway">View on GitHub</a>
+                </div>
+            </article>
+
+            <article class="project mobile">
+                <h3>BloomBalance App</h3>
+                <p>An Android fitness app that gives personalised workouts based on the menstrual cycle phase and health goals.</p>
+                <p class="tech">React Native, Expo, Firebase</p>
+                <button class="more-btn">Show more</button>
+                <div class="details">
+                    <ul>
+                        <li>Built and deployed as an Android app.</li>
+                        <li>Uses Firebase for real-time data tracking, user login and progress monitoring.</li>
+                    </ul>
+                    <a href="https://github.com/tas7129/BloomBalance">View on GitHub</a>
+                </div>
+            </article>
+
+            <article class="project mobile">
+                <h3>Faculty Meeting Management App</h3>
+                <p>An app that makes it easy for students, faculty and HODs to request and schedule meetings.</p>
+                <p class="tech">Android, Firebase</p>
+                <button class="more-btn">Show more</button>
+                <div class="details">
+                    <ul>
+                        <li>Real-time calendar updates and appointment status tracking.</li>
+                        <li>Role-based access for students, faculty and HODs.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="project web">
+                <h3>Metro Ticket Booking System</h3>
+                <p>A booking website that lets you choose a route, calculates the fare and generates a ticket.</p>
+                <p class="tech">React, Node.js, Express, MongoDB</p>
+                <button class="more-btn">Show more</button>
+                <div class="details">
+                    <ul>
+                        <li>Automatic fare calculation based on the route.</li>
+                        <li>Database design for stations, ticket status and transaction history.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="project other">
+                <h3>Arduino Traffic Light Simulation</h3>
+                <p>A small model of a traffic signal that changes lights automatically and handles priority at a junction.</p>
+                <p class="tech">Arduino, C/C++</p>
+                <button class="more-btn">Show more</button>
+                <div class="details">
+                    <ul>
+                        <li>Wrote the microcontroller logic for the signal changes.</li>
+                        <li>Built the circuit on a breadboard with LEDs and resistors.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <div class="pages">
+                <a href="skills.html" class="btn">&larr; Page 2: Skills</a>
+                <a href="activities.html" class="btn">Page 4: Activities &rarr;</a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        Tasmai S Dath | 1CR24CS200 | Department of CSE, CMRIT | 2026 <br>
+        <a href="https://github.com/tas7129">GitHub</a> |
+        <a href="http://www.linkedin.com/in/tasmai-s-dath-b0706a3a3">LinkedIn</a> |
+        <a href="mailto:tasmaisdath@gmail.com">Email</a>
+    </footer>
+
+    <button id="topBtn" title="Go to top">&#8593;</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

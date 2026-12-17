@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Tasmai S Dath</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">&#9822; Tasmai S Dath</a>
+            <nav>
+                <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="education.html">Resume</a></li>
+                <li><a href="biodata.html">Bio-data</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-title">
+            <div class="container">
+                <h1>Contact Me</h1>
+                <p>Internships, projects or hackathon teams - feel free to write to me</p>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <form id="contactForm" name="contact" method="POST" action="thanks.html" data-netlify="true">
+
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name">
+                <span class="error" id="nameError"></span>
+
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email">
+                <span class="error" id="emailError"></span>
+
+                <label for="reason">Reason</label>
+                <select id="reason" name="reason">
+                    <option>Internship</option>
+                    <option>Project</option>
+                    <option>Hackathon team</option>
+                    <option>Other</option>
+                </select>
+
+                <label>How did you find my website?</label>
+                <input type="radio" id="college" name="found" value="College" checked> <label for="college" style="display:inline">College</label>
+                <input type="radio" id="linkedin" name="found" value="LinkedIn"> <label for="linkedin" style="display:inline">LinkedIn</label>
+                <input type="radio" id="other" name="found" value="Other"> <label for="other" style="display:inline">Other</label>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Type your message"></textarea>
+                <span class="error" id="messageError"></span>
+
+                <br><br>
+                <input type="submit" value="Send" class="btn" style="width:auto">
+                <input type="reset" value="Clear" class="btn" style="width:auto">
+            </form>
+
+            <section>
+                <h2>Other ways to reach me</h2>
+                <ul>
+                    <li>Email: <a href="mailto:tasmaisdath@gmail.com">tasmaisdath@gmail.com</a></li>
+                    <li>College email: <a href="mailto:tasmai.cse24@cmrit.ac.in">tasmai.cse24@cmrit.ac.in</a></li>
+                    <li>GitHub: <a href="https://github.com/tas7129">github.com/tas7129</a></li>
+                    <li>LinkedIn: <a href="http://www.linkedin.com/in/tasmai-s-dath-b0706a3a3">Tasmai S Dath</a></li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        Tasmai S Dath | 1CR24CS200 | Department of CSE, CMRIT | 2026 <br>
+        <a href="https://github.com/tas7129">GitHub</a> |
+        <a href="http://www.linkedin.com/in/tasmai-s-dath-b0706a3a3">LinkedIn</a> |
+        <a href="mailto:tasmaisdath@gmail.com">Email</a>
+    </footer>
+
+    <button id="topBtn" title="Go to top">&#8593;</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

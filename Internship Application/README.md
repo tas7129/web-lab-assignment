@@ -51,8 +51,8 @@ Topic: Education and Academic Applications - Online Internship Application Form
 - jQuery animations: fadeIn, slideDown, slideUp, slideToggle, animate, fadeToggle
 
 ## How to run (XAMPP)
-1. Copy the project folder into `C:\xampp\htdocs\`
+1. Copy the `Internship Application` folder into `C:\xampp\htdocs\`
 2. Start Apache and MySQL
 3. Open phpMyAdmin, create a database called `internshipdb` and import `internshipdb.sql`
 4. Open `admin_details.php` and set the admin password
-5. Open `http://localhost/web-lab-assignment/`
+5. Open `http://localhost/Internship%20Application/`

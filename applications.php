@@ -1,5 +1,12 @@
 <?php
+session_start();
 include "db.php";
+
+// only the admin can see all the applications
+if (!isset($_SESSION["role"]) || $_SESSION["role"] != "admin") {
+    header("Location: index.php");
+    exit();
+}
 
 // show dates and times in Indian time
 mysqli_query($con, "SET time_zone = '+05:30'");
@@ -7,12 +14,17 @@ mysqli_query($con, "SET time_zone = '+05:30'");
 // filter by domain (optional)
 if (isset($_GET["domain"]) && $_GET["domain"] != "") {
     $domain = mysqli_real_escape_string($con, $_GET["domain"]);
-    $query = mysqli_query($con, "SELECT * FROM applications WHERE domain='$domain' ORDER BY id DESC");
+    // domains are stored like "Web Development, Data Science" so LIKE is used
+    $query = mysqli_query($con, "SELECT * FROM applications WHERE domains LIKE '%$domain%' ORDER BY id DESC");
 } else {
     $domain = "";
     $query = mysqli_query($con, "SELECT * FROM applications ORDER BY id DESC");
 }
 $apps = mysqli_fetch_all($query, MYSQLI_ASSOC);
+
+// number of registered students
+$countQuery = mysqli_query($con, "SELECT COUNT(*) AS total FROM students");
+$studentCount = mysqli_fetch_assoc($countQuery)["total"];
 
 // list of domains for the dropdown
 $domains = array("Web Development", "App Development", "Data Science", "Machine Learning",
@@ -23,26 +35,18 @@ $domains = array("Web Development", "App Development", "Data Science", "Machine 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Applications</title>
+    <title>All Applications - InternHub Admin</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet" type="text/css" />
     <script src="js/jquery-3.7.1.min.js"></script>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-        <a class="navbar-brand" href="index.html">InternHub</a>
-        <ul class="navbar-nav ms-auto flex-row gap-3">
-            <li class="nav-item"><a class="nav-link" href="index.html">Apply</a></li>
-            <li class="nav-item"><a class="nav-link active" href="applications.php">All Applications</a></li>
-        </ul>
-    </div>
-</nav>
+<?php include "navbar.php"; ?>
 
 <header class="banner text-center">
     <h1>Internship Applications</h1>
-    <p>Records fetched from the database</p>
+    <p>Admin view - records fetched from the database</p>
 </header>
 
 <div class="container my-4">
@@ -61,12 +65,13 @@ $domains = array("Web Development", "App Development", "Data Science", "Machine 
             <input type="submit" value="Filter" class="btn btn-main w-100">
         </div>
         <div class="col-md-6 text-md-end pt-2">
-            Total Applications: <b><?php echo sizeof($apps); ?></b>
+            Registered Students: <b><?php echo $studentCount; ?></b> &nbsp;|&nbsp;
+            Applications: <b><?php echo sizeof($apps); ?></b>
         </div>
     </form>
 
     <?php if (sizeof($apps) == 0) { ?>
-        <div class="alert alert-info text-center">No applications found. <a href="index.html">Apply now</a></div>
+        <div class="alert alert-info text-center">No applications found.</div>
     <?php } else { ?>
 
     <div class="table-responsive">
@@ -78,7 +83,7 @@ $domains = array("Web Development", "App Development", "Data Science", "Machine 
                     <th>Name</th>
                     <th>USN</th>
                     <th>Branch</th>
-                    <th>Domain</th>
+                    <th>Domains</th>
                     <th>Mode</th>
                     <th>CGPA</th>
                     <th>Details</th>
@@ -92,7 +97,7 @@ $domains = array("Web Development", "App Development", "Data Science", "Machine 
                     <td><?php echo $apps[$i]["name"]; ?><br><small class="text-muted"><?php echo $apps[$i]["email"]; ?></small></td>
                     <td><?php echo $apps[$i]["usn"]; ?></td>
                     <td><?php echo $apps[$i]["branch"]; ?> - Sem <?php echo $apps[$i]["semester"]; ?></td>
-                    <td><?php echo $apps[$i]["domain"]; ?></td>
+                    <td><small><?php echo $apps[$i]["domains"]; ?></small></td>
                     <td><?php echo $apps[$i]["mode"]; ?></td>
                     <td><?php echo $apps[$i]["cgpa"]; ?></td>
                     <td><button class="btn btn-sm btn-main btnMore">View</button></td>
@@ -112,13 +117,14 @@ $domains = array("Web Development", "App Development", "Data Science", "Machine 
                         }
                         ?>
                         <br>
-                        <b>Reason:</b> <?php echo $apps[$i]["reason"]; ?>
+                        <b>About:</b> <?php echo $apps[$i]["reason"]; ?>
                         <br>
-                        <a href="<?php echo $apps[$i]["resume"]; ?>" target="_blank">View Resume</a>
+                        <a href="resume.php?id=<?php echo $apps[$i]["id"]; ?>" target="_blank">View Resume</a>
+                        &nbsp;|&nbsp; <a href="<?php echo $apps[$i]["marks_card"]; ?>" target="_blank">Marks Card</a>
                         <?php if ($apps[$i]["github"] != "") { ?>
                             &nbsp;|&nbsp; <a href="<?php echo $apps[$i]["github"]; ?>" target="_blank">GitHub / LinkedIn</a>
                         <?php } ?>
-                        &nbsp;|&nbsp; Applied on <?php echo date("d-m-Y", strtotime($apps[$i]["applied_on"])); ?>
+                        &nbsp;|&nbsp; Saved on <?php echo date("d-m-Y", strtotime($apps[$i]["applied_on"])); ?>
                     </td>
                 </tr>
             <?php } ?>

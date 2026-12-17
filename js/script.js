@@ -138,8 +138,9 @@ $(document).ready(function () {
             valid = false;
         }
 
-        if ($("#domain").val() == "") {
-            showError("domain", "Please select a domain");
+        // at least 1 domain (multiple checkboxes)
+        if ($("input[name='domains[]']:checked").length < 1) {
+            showError("domains", "Please select at least 1 domain");
             valid = false;
         }
 
@@ -180,18 +181,18 @@ $(document).ready(function () {
             }
         }
 
-        // resume - pdf / doc / docx, max 2 MB
-        var resume = $("#resume").val();
-        if (resume == "") {
-            showError("resume", "Please upload your resume");
+        // marks card - pdf / jpg / png, max 2 MB
+        var card = $("#marks_card").val();
+        if (card == "") {
+            showError("marks_card", "Please upload your marks card");
             valid = false;
         } else {
-            var ext2 = resume.split(".").pop().toLowerCase();
-            if (ext2 != "pdf" && ext2 != "doc" && ext2 != "docx") {
-                showError("resume", "Resume should be PDF or DOC");
+            var ext2 = card.split(".").pop().toLowerCase();
+            if (ext2 != "pdf" && ext2 != "jpg" && ext2 != "jpeg" && ext2 != "png") {
+                showError("marks_card", "Marks card should be PDF, JPG or PNG");
                 valid = false;
-            } else if ($("#resume")[0].files[0].size > 2 * 1024 * 1024) {
-                showError("resume", "Resume should be less than 2 MB");
+            } else if ($("#marks_card")[0].files[0].size > 2 * 1024 * 1024) {
+                showError("marks_card", "Marks card should be less than 2 MB");
                 valid = false;
             }
         }
@@ -212,6 +213,82 @@ $(document).ready(function () {
             $("html, body").animate({ scrollTop: first.offset().top - 150 }, 600);
         }
 
+        return valid;
+    });
+
+
+    // ---------- Login page ----------
+
+    $("#loginBox").hide().fadeIn(1000);
+
+    // change the label when Student / Admin is selected
+    $("input[name='role']").change(function () {
+        $(".role-option").removeClass("selected");
+        $(this).parent().addClass("selected");
+
+        if ($(this).val() == "admin") {
+            $("#userLabel").text("Username");
+            $("#username").attr("placeholder", "Admin username");
+            $("#signupText").slideUp();
+        } else {
+            $("#userLabel").text("USN");
+            $("#username").attr("placeholder", "eg. 1CR23CS001");
+            $("#signupText").slideDown();
+        }
+        $("#username").val("");
+        $(".error").hide();
+    });
+
+    $("#loginForm").submit(function () {
+        var valid = true;
+        $(".error").hide();
+        $(".is-invalid").removeClass("is-invalid");
+
+        if ($("#username").val().trim() == "") {
+            showError("username", "Please enter your " + $("#userLabel").text());
+            valid = false;
+        }
+        if ($("#password").val() == "") {
+            showError("password", "Please enter your password");
+            valid = false;
+        }
+        if (!valid) {
+            $("#loginBox").animate({ marginLeft: "-=10px" }, 60)
+                          .animate({ marginLeft: "+=20px" }, 60)
+                          .animate({ marginLeft: "-=10px" }, 60);
+        }
+        return valid;
+    });
+
+
+    // ---------- Sign up page ----------
+
+    $("#signupForm").submit(function () {
+        var valid = true;
+        $(".error").hide();
+        $(".is-invalid").removeClass("is-invalid");
+
+        var name = $("#name").val().trim();
+        if (name == "" || !/^[a-zA-Z ]+$/.test(name)) {
+            showError("name", "Please enter a valid name (only letters)");
+            valid = false;
+        }
+        if ($("#usn").val().trim().length != 10) {
+            showError("usn", "USN should be 10 characters");
+            valid = false;
+        }
+        if (!/^[^ ]+@[^ ]+\.[a-z]{2,}$/.test($("#email").val().trim())) {
+            showError("email", "Please enter a valid email");
+            valid = false;
+        }
+        if ($("#password").val().length < 6) {
+            showError("password", "Password should have at least 6 characters");
+            valid = false;
+        }
+        if ($("#confirm").val() != $("#password").val()) {
+            showError("confirm", "Passwords do not match");
+            valid = false;
+        }
         return valid;
     });
 });

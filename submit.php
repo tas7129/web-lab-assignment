@@ -1,6 +1,9 @@
 <?php
 include "db.php";
 
+// show dates and times in Indian time
+mysqli_query($con, "SET time_zone = '+05:30'");
+
 // if someone opens this page directly, send them to the form
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: index.html");
